@@ -18,6 +18,18 @@ RSpec.describe BrevoRails::ActionMailer::DeliveryMethod do
     end
   end
 
+  describe 'timeout' do
+    it 'passes the timeout to the Brevo client' do
+      subject = described_class.new(api_key: '123', timeout: 15)
+      expect(subject.send(:configuration).timeout).to eq(15)
+    end
+
+    it 'keeps the Brevo default of no timeout when none is given' do
+      subject = described_class.new(api_key: '123')
+      expect(subject.send(:configuration).timeout).to eq(0)
+    end
+  end
+
   describe '#deliver!' do
     it 'calls send_transac_email' do
       mail = double(Mail)

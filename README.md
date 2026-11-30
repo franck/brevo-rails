@@ -21,6 +21,15 @@ config.action_mailer.brevo_settings = {
 }
 ```
 
+`timeout` sets how many seconds a request to Brevo may take. It defaults to `0`, which waits as long as Brevo does:
+
+```ruby
+config.action_mailer.brevo_settings = {
+  api_key: ENV.fetch('BREVO_API_KEY'),
+  timeout: 15,
+}
+```
+
 Send an email with tags
 
 ```
