@@ -5,7 +5,7 @@ module BrevoRails
     class DeliveryMethod
       attr_accessor :settings
 
-      ALLOWED_PARAMS = %i[api_key].freeze
+      ALLOWED_PARAMS = %i[api_key timeout].freeze
 
       def initialize(settings)
         self.settings = settings
@@ -31,6 +31,7 @@ module BrevoRails
           @configuration ||= Brevo::Configuration.new.tap do |config|
             config.api_key['api-key'] = settings.fetch(:api_key)
             config.debugging = settings.fetch(:debugging, false)
+            config.timeout = settings.fetch(:timeout, 0)
           end
         end
     end
